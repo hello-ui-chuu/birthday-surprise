@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 20px;
+  font-size: 2.2rem;
+}
+
+.names {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.date {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.container {
+  padding: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+img, video {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 20px;
+  margin: 12px 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #ff2d55;
+  color: white;
+  font-size: 1rem;
+  margin: 10px;
+  cursor: pointer;
+}
+
+/* ❤️ Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* 💌 Secret Popup */
+#popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 10;
+}
+
+.popup-box {
+  background: white;
+  color: #ff2d55;
+  width: 85%;
+  max-width: 350px;
+  margin: 25% auto;
+  padding: 20px;
+  border-radius: 20px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); }
+  to { transform: scale(1); }
+}
+
+/* 🎥 Hide video */
+#videoBox {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music (NO autoplay) -->
+<audio id="bgMusic" loop>
+  <source src="andriig.mp3" type="audio/mpeg">
+</audio>
+
+<h1> ❤️Happy Birthday✨</h1>
+<div class="names">💖 Snehaa 💖</div>
+<div class="date">📅 14 February 2026</div>
+
+<div class="container">
+
+  <!-- ▶ START MUSIC BUTTON -->
+  <button onclick="startMusic(this)">💖 Tap to Start 💖</button>
+
+  <img src="svayam.jpeg">
+
+  <!-- 🎥 Video Button -->
+  <button onclick="showVideo()">🎥 Another Small Gift</button>
+
+  <!-- Video -->
+  <div id="videoBox">
+    <video controls>
+      <source src="chaman .mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- 💌 Secret Button -->
+  <button onclick="openPopup()">💌 Open Secret</button>
+</div>
+
+<!-- 💌 Secret Popup -->
+<div id="popup">
+  <div class="popup-box">
+    <h3>For You ❤️</h3>
+    <p>
+      I’d honestly be lost without you.<br>
+      You’re the calm in my chaos and the light in my life.
+      <br><br>
+      To my best friend, my safe place, my forever.
+      Life feels kinder with you in it.
+      <br><br>
+      You make everything brighter just by being you.
+      So grateful to walk this life with you.
+      <br><br>
+      You are my strength, my peace, my home.
+      Loving you is not the easiest but not even the hardest thing I’ve ever done 
+      <br>
+      Happy birthday my love💗🧿
+    </p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+/* ❤️ Hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random()*3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+/* ▶ Start Music (MOBILE SAFE) */
+function startMusic(btn) {
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.4;
+  music.play();
+  btn.style.display = "none"; // hide button
+}
+
+/* 🎥 Show Video */
+function showVideo() {
+  const box = document.getElementById("videoBox");
+  const video = box.querySelector("video");
+  const music = document.getElementById("bgMusic");
+
+  box.style.display = "block";
+
+  // pause background music
+//   music.pause();
+
+  // play video (user click = allowed)
+  video.play();
+}
+/* 💌 Popup */
+function openPopup() {
+  document.getElementById("popup").style.display = "block";
+}
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
